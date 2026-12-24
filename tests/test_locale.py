@@ -334,6 +334,27 @@ def test_chinese_word_order(locale_code: str, expression: str, expected: str) ->
 @pytest.mark.parametrize(  # type: ignore[untyped-decorator]
     ("expression", "expected"),
     [
+        ("30 * * * *", "Tại phút 30 mỗi giờ"),
+        ("5/10 * * * *", "Mỗi 10 phút, bắt đầu tại phút 5 mỗi giờ"),
+        ("0 5/3 * * *", "Mỗi 3 giờ, bắt đầu lúc 05:00"),
+        ("0 0 5-10 * *", "Tại 00:00, từ ngày 5 đến ngày 10 của mỗi tháng"),
+        ("0 0 * * 1,3", "Tại 00:00, chỉ vào Thứ Hai và Thứ Tư"),
+        ("0 0 * * */2", "Tại 00:00, mỗi 2 ngày trong tuần"),
+        ("0 0 * * 1#1", "Tại 00:00, vào Thứ Hai đầu tiên của tháng"),
+        ("0 0 * * 1#1,1#3", "Tại 00:00, vào Thứ Hai đầu tiên và thứ ba của tháng"),
+        ("0 0 * * 1#1,5#3", "Tại 00:00, vào Thứ Hai đầu tiên và Thứ Sáu thứ ba của tháng"),
+        ("0 0 * * 3,1#2", "Tại 00:00, chỉ vào Thứ Tư và vào Thứ Hai thứ hai của tháng"),
+    ],
+)
+def test_vietnamese_descriptions(expression: str, expected: str) -> None:
+    # The ordinal comes after the day in Vietnamese ("Thứ Hai đầu tiên"), unlike in English.
+    descriptor = ExpressionDescriptor(expression, locale_code="vi_VN", use_24hour_time_format=True)
+    assert descriptor.get_description() == expected
+
+
+@pytest.mark.parametrize(  # type: ignore[untyped-decorator]
+    ("expression", "expected"),
+    [
         ("0 0 L * *", "次において実施 00:00、月の最終日に"),
         ("0 0 L 2 *", "次において実施 00:00、月の最終日に、2月 でのみ"),
         ("0 0 * * 5#2", "次において実施 00:00、月の第 2 金曜日"),

@@ -419,7 +419,11 @@ class ExpressionDescriptor:
                 except ValueError:
                     day_of_week_of_month_description = ""
 
-                formatted = "{}{}{}".format(self.translate(", on the "), day_of_week_of_month_description, self.translate(" {0} of the month"))
+                formatted = (
+                    format_nth_days(self._name_nth_day(day_of_week_of_month_description, "{0}"))
+                    if self.translate("{0} {1} [nthDay]")
+                    else "{}{}{}".format(self.translate(", on the "), day_of_week_of_month_description, self.translate(" {0} of the month"))
+                )
             elif "L" in s:
                 formatted = self.translate(", on the last {0} of the month")
             elif self._expression_parts[3] != "*" and not self._day_field_starts_with_asterisk(self._expression_parts[3]):
@@ -448,9 +452,9 @@ class ExpressionDescriptor:
             parts = [(m[1], get_ordinal(int(m[2]))) for m in matches if m]
             if len(parts) == len(matches):
                 if len({day for day, _ in parts}) == 1:
-                    items = self.get_list_description([ordinal for _, ordinal in parts]) + " " + get_day_name(parts[0][0])
+                    items = self._name_nth_day(self.get_list_description([ordinal for _, ordinal in parts]), get_day_name(parts[0][0]))
                 else:
-                    items = self.get_list_description([f"{ordinal} {get_day_name(day)}" for day, ordinal in parts])
+                    items = self.get_list_description([self._name_nth_day(ordinal, get_day_name(day)) for day, ordinal in parts])
                 return format_nth_days(items)
 
         if "," in dow_expression and ("#" in dow_expression or "L" in dow_expression):
@@ -471,7 +475,7 @@ class ExpressionDescriptor:
                 for s in special:
                     _, separator, ordinal = s.partition("#")
                     day = get_day_name(s)
-                    item = format_nth_days(f"{get_ordinal(int(ordinal))} {day}") if separator else get_format(s).format(day)
+                    item = format_nth_days(self._name_nth_day(get_ordinal(int(ordinal)), day)) if separator else get_format(s).format(day)
                     groups.append(item.lstrip(" ,、،") if groups else item)
                 if len(groups) == 2 and len(plain) > 1:
                     groups[0] += ","
@@ -489,6 +493,10 @@ class ExpressionDescriptor:
         return self._day_of_week_list_prefix(
             dow_expression, dow_expression, self._format_list_of_steps(dow_expression, description, get_format),
         )
+
+    def _name_nth_day(self, ordinal: str, day: str) -> str:
+        """Returns "first Monday", or the day first in languages like Vietnamese ("Thứ Hai đầu tiên")."""
+        return (self.translate("{0} {1} [nthDay]") or "{0} {1}").format(ordinal, day)
 
     def _format_list_of_steps(self, expression: str, description: str, get_format: Callable[[str], str]) -> str:
         """Puts a list of only steps, whose items are described on their own, in the field format.
