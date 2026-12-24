@@ -341,9 +341,9 @@ def test_chinese_word_order(locale_code: str, expression: str, expected: str) ->
         ("0 0 * * 1,3", "Tại 00:00, chỉ vào Thứ Hai và Thứ Tư"),
         ("0 0 * * */2", "Tại 00:00, mỗi 2 ngày trong tuần"),
         ("0 0 * * 1#1", "Tại 00:00, vào Thứ Hai đầu tiên của tháng"),
-        ("0 0 * * 1#1,1#3", "Tại 00:00, vào Thứ Hai đầu tiên và thứ ba của tháng"),
-        ("0 0 * * 1#1,5#3", "Tại 00:00, vào Thứ Hai đầu tiên và Thứ Sáu thứ ba của tháng"),
-        ("0 0 * * 3,1#2", "Tại 00:00, chỉ vào Thứ Tư và vào Thứ Hai thứ hai của tháng"),
+        ("0 0 * * 1#1,1#3", "Tại 00:00, vào Thứ Hai đầu tiên và lần thứ ba của tháng"),
+        ("0 0 * * 1#1,5#3", "Tại 00:00, vào Thứ Hai đầu tiên và Thứ Sáu lần thứ ba của tháng"),
+        ("0 0 * * 3,1#2", "Tại 00:00, chỉ vào Thứ Tư và vào Thứ Hai lần thứ hai của tháng"),
     ],
 )
 def test_vietnamese_descriptions(expression: str, expected: str) -> None:

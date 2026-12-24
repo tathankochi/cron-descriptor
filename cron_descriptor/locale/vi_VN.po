@@ -103,19 +103,19 @@ msgstr "đầu tiên"
 
 #: ExpressionDescriptor.py:296
 msgid "second"
-msgstr "thứ hai"
+msgstr "lần thứ hai"
 
 #: ExpressionDescriptor.py:297
 msgid "third"
-msgstr "thứ ba"
+msgstr "lần thứ ba"
 
 #: ExpressionDescriptor.py:298
 msgid "fourth"
-msgstr "thứ tư"
+msgstr "lần thứ tư"
 
 #: ExpressionDescriptor.py:299
 msgid "fifth"
-msgstr "thứ năm"
+msgstr "lần thứ năm"
 
 #: ExpressionDescriptor.py:305
 msgid ", on the "
